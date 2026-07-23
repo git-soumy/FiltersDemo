@@ -1,6 +1,7 @@
 package com.soumy.filterdemo.controller;
 
 import com.soumy.filterdemo.dto.Student;
+import com.soumy.filterdemo.dto.StudentResponseDto;
 import com.soumy.filterdemo.service.StudentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,8 +19,9 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createStudent(@RequestBody Student student) {
-        studentService.createStudent(student);
-        return ResponseEntity.ok("done");
+    public ResponseEntity<StudentResponseDto> createStudent(@RequestBody Student student) {
+        StudentResponseDto  studentResponseDto = studentService.createStudent(student);
+
+        return ResponseEntity.ok(studentResponseDto);
     }
 }
